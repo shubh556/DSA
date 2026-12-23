@@ -1,15 +1,23 @@
 class Solution {
     public List<Integer> findDisappearedNumbers(int[] nums) {
         List<Integer> ans = new ArrayList<>();
-        int[] x = new int[nums.length];
-        for(int i = 0; i < nums.length; i++){
-            x[i] = i+1;
+        int i = 0;
+        while(i < nums.length){
+            if(i+1 == nums[i]) i++;
+            else {
+                int idx = nums[i] - 1;
+                if(nums[idx] == nums[i]) {
+                    i++;
+                }
+                else{
+                    int temp = nums[idx];
+                    nums[idx] = nums[i];
+                    nums[i] = temp;
+                }
+            }
         }
-        for(int i = 0; i < nums.length; i++){
-            x[nums[i]-1] = 0;
-        }
-        for(int i = 0; i < nums.length; i++){
-            if(x[i] != 0) ans.add(x[i]);
+        for(int j = 0; j < nums.length; j++){
+            if(j+1 != nums[j]) ans.add(j+1);
         }
         return ans;
     }
